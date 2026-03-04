@@ -1,0 +1,112 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALQUIPC - Facturación</title>
+    <link rel="stylesheet" href="estilos.css" />
+</head>
+
+<body>
+
+    <div class="caja">
+
+        <div class="titulo">
+            <h1>🖥️ ALQUIPC</h1>
+            <p>Sistema de Facturación</p>
+        </div>
+
+        <div class="campo">
+            <label for="correo">📧 Correo del cliente:</label>
+            <input type="email" id="correo" placeholder="cliente@ejemplo.com" />
+            <span class="error" id="errorCorreo"></span>
+        </div>
+
+        <div class="campo">
+            <label for="equipos">💻 Número de equipos (mínimo 2):</label>
+            <input type="number" id="equipos" min="2" placeholder="Ej: 5" />
+            <span class="error" id="errorEquipos"></span>
+        </div>
+
+        <div class="campo">
+            <label for="dias">📅 Días iniciales de alquiler:</label>
+            <input type="number" id="dias" min="1" placeholder="Ej: 3" />
+            <span class="error" id="errorDias"></span>
+        </div>
+
+        <div class="campo">
+            <label for="diasExtra">➕ Días adicionales (si no tiene, dejar en 0):</label>
+            <input type="number" id="diasExtra" min="0" value="0" />
+        </div>
+
+        <div class="campo">
+            <label for="tipo">📍 Tipo de alquiler:</label>
+            <select id="tipo">
+                <option value="">-- Seleccione --</option>
+                <option value="1">Dentro de la ciudad</option>
+                <option value="2">Fuera de la ciudad (+5%)</option>
+                <option value="3">En el establecimiento (-5%)</option>
+            </select>
+            <span class="error" id="errorTipo"></span>
+        </div>
+
+        <button onclick="generarFactura()">🧾 Generar Factura</button>
+
+        <div class="factura" id="factura">
+            <h2>📄 Factura</h2>
+
+            <div class="fila">
+                <span>ID Cliente:</span>
+                <span id="verId"></span>
+            </div>
+            <div class="fila">
+                <span>Correo:</span>
+                <span id="verCorreo"></span>
+            </div>
+            <div class="fila">
+                <span>Tipo de alquiler:</span>
+                <span id="verTipo"></span>
+            </div>
+            <div class="fila">
+                <span>Equipos:</span>
+                <span id="verEquipos"></span>
+            </div>
+            <div class="fila">
+                <span>Días iniciales:</span>
+                <span id="verDias"></span>
+            </div>
+            <div class="fila">
+                <span>Días adicionales:</span>
+                <span id="verDiasExtra"></span>
+            </div>
+            <div class="fila">
+                <span>Subtotal:</span>
+                <span id="verSubtotal"></span>
+            </div>
+            <div class="fila" id="filaAjuste">
+                <span id="nombreAjuste"></span>
+                <span id="verAjuste"></span>
+            </div>
+            <div class="fila" id="filaDescuento">
+                <span id="nombreDescuento"></span>
+                <span id="verDescuento"></span>
+            </div>
+
+            <div class="total" id="verTotal"></div>
+
+            <div class="aviso">
+                📬 Factura enviada al correo. No se imprime para cuidar el medio ambiente. 🌿
+            </div>
+
+            <button class="btnNuevo" onclick="limpiarFormulario()">🔄 Nueva Factura</button>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
